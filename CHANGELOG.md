@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 - 2026-11-30
+
+### Changed
+- Improve performance of element index.
+
 ## 1.2.0 - 2022-03-02
 
 ### Changed
