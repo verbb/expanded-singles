@@ -28,6 +28,8 @@ class SinglesList extends Component
         $singles = [];
 
         if (!$this->singles) {
+            $singleLabels = ExpandedSingles::$plugin->getSettings()->singleLabels;
+
             $singles[] = ['heading' => Craft::t('app', 'Singles')];
 
             // Grab all the Singles
@@ -59,9 +61,13 @@ class SinglesList extends Component
                 }
 
                 if ($siteUrls && Craft::$app->getUser()->checkPermission('viewEntries:' . $single->uid)) {
+                    // A custom label only changes the sidebar, so the section keeps its name for permissions.
+                    $label = $singleLabels[$single->handle] ?? null;
+                    $label = (is_string($label) ? trim($label) : '') ?: $single->name;
+
                     $singles[] = [
                         'key' => 'single:' . $single->uid,
-                        'label' => Craft::t('site', $single->name),
+                        'label' => Craft::t('site', $label),
                         'data' => [
                             'cp-nav' => true,
                             'handle' => $single->handle,

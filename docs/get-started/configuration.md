@@ -31,3 +31,18 @@ Expands the Singles link on the Entries' page to list them like Channels and Str
 
 Automatically redirects to edit the Single Entry when clicking on the item in the sidebar.
 :::
+
+::: reference
+### `singleLabels`
+
+**Type:** `array` · **Default:** `[]`
+
+Sidebar labels for singles, keyed by section handle. A single without a label uses its section name. Labels are passed through Craft’s `site` translation category, so you can translate them like section names.
+
+```php
+'singleLabels' => [
+    'siteALandingPage' => 'Landing Page',
+    'siteBLandingPage' => 'Landing Page',
+],
+```
+:::

@@ -20,4 +20,10 @@ class Settings extends Model
      */
     public bool $redirectToEntry = false;
 
+    /**
+     * Sidebar labels keyed by single section handle. A single without a label
+     * uses its section name.
+     */
+    public array $singleLabels = [];
+
 }

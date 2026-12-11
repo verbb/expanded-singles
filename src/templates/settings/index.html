@@ -27,4 +27,39 @@
     instructions: 'Automatically redirects to edit the Single Entry when clicking on the item in the sidebar.' | t('expanded-singles'),
     warning: macros.configWarning('redirectToEntry', 'expanded-singles'),
 }) }}
+
+{% set singleSections = craft.app.entries.getSectionsByType('single') %}
+
+{% if singleSections | length %}
+    {% set singleLabelRows = {} %}
+
+    {% for section in singleSections %}
+        {% set singleLabelRows = singleLabelRows | merge({
+            (section.handle): {
+                single: section.name | t('site') | e,
+                label: settings.singleLabels[section.handle] ?? '',
+            },
+        }) %}
+    {% endfor %}
+
+    {{ forms.editableTableField({
+        id: 'singleLabels',
+        name: 'singleLabels',
+        label: 'Sidebar Labels' | t('expanded-singles'),
+        instructions: 'The name shown for each single in the Entries sidebar. Leave blank to use the single’s name.' | t('expanded-singles'),
+        cols: {
+            single: {
+                type: 'heading',
+                heading: 'Single' | t('expanded-singles'),
+            },
+            label: {
+                type: 'singleline',
+                heading: 'Sidebar Label' | t('expanded-singles'),
+            },
+        },
+        rows: singleLabelRows,
+        staticRows: true,
+        warning: macros.configWarning('singleLabels', 'expanded-singles'),
+    }) }}
+{% endif %}
 {% endblock %}
