@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.1.0 - 2026-12-11
 
 ### Added
 - Add the **Sidebar Labels** setting to show a different name for each single in the Entries sidebar. ([#41](https://github.com/verbb/expanded-singles/issues/41))
