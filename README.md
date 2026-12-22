@@ -1,3 +1,6 @@
+> [!NOTE]
+> Expanded Singles won't be available for Craft 6, which has [individual sources for singles](https://github.com/craftcms/cms/pull/20701) built in, but it will continue to be supported on Craft 5.
+
 <p align="center"><img src="https://assets.verbb.io/plugins/expanded-singles/expanded-singles-icon.svg" width="100" height="100" alt="Expanded Singles icon"></p>
 <h1 align="center">Expanded Singles for Craft CMS</h1>
 
