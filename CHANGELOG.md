@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Changed
-- Update the frontend build toolchain to Vite 8.3.8.
+- Update the frontend build toolchain to Vite 8.4.6.
 
 ## 3.1.0 - 2026-12-11
 
